@@ -7,6 +7,8 @@ from fastapi import Depends, FastAPI
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+from .operations import router
+
 
 class AppSettings(StrictSettingsModel):
     title: str
@@ -42,6 +44,8 @@ def create_app(settings: AppSettings) -> FastAPI:
     @app.get("/api/health")
     async def health(config: Annotated[AppSettings, Depends(app_settings)]) -> Health:
         return Health(status="ok", application=config.title)
+
+    app.include_router(router)
 
     if settings.frontend.is_dir():
         app.mount("/", StaticFiles(directory=settings.frontend, html=True), name="frontend")
