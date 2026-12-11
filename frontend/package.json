@@ -8,12 +8,12 @@
     "e2e": "playwright test"
   },
   "dependencies": {
-    "react": "19.2.0",
+    "react": "19.3.1",
     "react-dom": "19.2.0"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",
-    "@types/react": "19.2.2",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.2.2",
     "sass": "1.93.3",
     "typescript": "5.9.3",
