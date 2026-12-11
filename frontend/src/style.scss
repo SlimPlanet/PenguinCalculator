@@ -1,0 +1,11 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #142638;
+  background: #e9f4f9;
+}
+body { margin: 0; }
+.calculator {
+  max-width: 32rem;
+  margin: 10vh auto;
+  padding: clamp(1.25rem, 5vw, 3rem);
+}
