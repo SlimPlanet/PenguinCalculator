@@ -1,12 +1,12 @@
-FROM node:22.20.0-bookworm-slim AS frontend
+FROM node:26.15.0-bookworm-slim AS frontend
 WORKDIR /work
 COPY frontend/package*.json ./
 RUN npm ci
 COPY frontend/ .
 RUN npm run build
 
-FROM python:3.14.4-slim-bookworm
-COPY --from=ghcr.io/astral-sh/uv:0.9.0 /uv /usr/local/bin/uv
+FROM python:3.14.10-slim-bookworm
+COPY --from=ghcr.io/astral-sh/uv:0.13.15 /uv /usr/local/bin/uv
 WORKDIR /app
 COPY pyproject.toml uv.lock settings.yaml ./
 RUN uv sync --locked --no-dev --no-python-downloads
